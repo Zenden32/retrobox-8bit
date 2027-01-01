@@ -1,0 +1,18 @@
+services:
+  retrobox:
+    build: .
+    image: retrobox-8bit
+    container_name: retrobox
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      NODE_ENV: production
+    volumes:
+      - retrobox-cache:/app/.retrobox-cache
+      - ./roms:/roms:ro
+
+volumes:
+  retrobox-cache:

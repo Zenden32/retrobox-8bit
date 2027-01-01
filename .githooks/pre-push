@@ -1,0 +1,30 @@
+#!/bin/sh
+# Защита main/master от force-push и удаления на локальной стороне.
+# Серверная защита ветки (branch protection / rulesets) настраивается в GitHub:
+# она доступна для публичных репозиториев или на платном тарифе GitHub Pro.
+# Пропустить разово: SKIP_HOOKS=1 git push --force-with-lease
+set -e
+
+if [ "${SKIP_HOOKS:-0}" = "1" ]; then
+  exit 0
+fi
+
+zero="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      if [ "$local_sha" = "$zero" ]; then
+        echo "[pre-push] Удаление $remote_ref запрещено." >&2
+        exit 1
+      fi
+      if [ "$remote_sha" != "$zero" ] && ! git merge-base --is-ancestor "$remote_sha" "$local_sha"; then
+        echo "[pre-push] Force-push в $remote_ref запрещён (история переписана)." >&2
+        echo "[pre-push] Если это осознанно: SKIP_HOOKS=1 git push --force-with-lease" >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+
+exit 0

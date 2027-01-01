@@ -1,0 +1,16 @@
+#!/bin/sh
+# Локальный pre-commit хук RetroBox: быстрая проверка типов и юнит-тестов.
+# Включить: npm run hooks:install
+# Пропустить разово: SKIP_HOOKS=1 git commit ...
+set -e
+
+if [ "${SKIP_HOOKS:-0}" = "1" ]; then
+  echo "[pre-commit] пропущено (SKIP_HOOKS=1)"
+  exit 0
+fi
+
+echo "[pre-commit] typecheck…"
+npm run typecheck --silent
+echo "[pre-commit] unit tests…"
+npm test --silent
+echo "[pre-commit] OK"

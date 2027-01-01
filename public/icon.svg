@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#D5D1C3"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="#E4E1D7" stroke="#ABA799" stroke-width="12"/>
+  <rect x="76" y="64" width="360" height="224" rx="24" fill="#4A4D58" stroke="#31333B" stroke-width="10"/>
+  <rect x="108" y="92" width="296" height="168" rx="10" fill="#9BBC0F" stroke="#306230" stroke-width="8"/>
+  <rect x="136" y="122" width="48" height="28" fill="#0F380F"/>
+  <rect x="200" y="122" width="48" height="28" fill="#0F380F"/>
+  <rect x="264" y="122" width="48" height="28" fill="#0F380F"/>
+  <rect x="328" y="122" width="48" height="28" fill="#306230"/>
+  <rect x="156" y="186" width="200" height="22" rx="4" fill="#0F380F"/>
+  <rect x="196" y="216" width="120" height="14" rx="4" fill="#306230"/>
+  <circle cx="92" cy="144" r="10" fill="#9E1B52"/>
+  <!-- D-Pad -->
+  <rect x="112" y="346" width="108" height="36" rx="8" fill="#23252A"/>
+  <rect x="148" y="310" width="36" height="108" rx="8" fill="#23252A"/>
+  <circle cx="166" cy="364" r="12" fill="#17181B"/>
+  <!-- A / B Buttons -->
+  <circle cx="322" cy="390" r="28" fill="#9E1B52" stroke="#6E1036" stroke-width="6"/>
+  <circle cx="394" cy="348" r="28" fill="#9E1B52" stroke="#6E1036" stroke-width="6"/>
+  <!-- Start / Select -->
+  <rect x="218" y="432" width="36" height="12" rx="6" transform="rotate(-16 236 438)" fill="#6E727D"/>
+  <rect x="268" y="432" width="36" height="12" rx="6" transform="rotate(-16 286 438)" fill="#6E727D"/>
+</svg>
