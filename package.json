@@ -1,0 +1,54 @@
+{
+  "name": "retrobox-8bit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "РетроБокс 8-Бит — русскоязычный ретро-эмулятор (NES/Денди, Sega, SNES, Game Boy, GBA) в браузере",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "tsx server.ts --dev",
+    "dev:lan": "node scripts/start-lan.mjs --dev",
+    "build": "vite build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start": "tsx server.ts",
+    "start:lan": "node scripts/start-lan.mjs",
+    "preview": "vite preview",
+    "clean": "node scripts/clean.mjs",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/core.test.ts tests/library.test.ts tests/database.test.ts tests/preferences.test.ts tests/userMetaModel.test.ts tests/profileSync.test.ts",
+    "e2e": "node scripts/e2e-smoke.mjs",
+    "verify": "npm run typecheck && npm test && npm run build",
+    "check": "npm run verify",
+    "deploy:router": "node scripts/deploy-router.mjs",
+    "backup:router": "node scripts/backup-router.mjs",
+    "verify:router": "node scripts/check-router.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "7z-wasm": "^1.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "fflate": "^0.8.3",
+    "jsnes": "^3.1.0",
+    "lucide-react": "^0.546.0",
+    "nostalgist": "^0.23.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tsx": "^4.21.0",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "puppeteer-core": "^24.43.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
